@@ -10,6 +10,10 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+.hidden {
+  display:none;
+}
+
 .navbar {
   background-color: #b1d3f6;
 }
@@ -19,7 +23,6 @@
   width: auto;        /* cancel width: 100% */
   min-width: 0;
 }
-
 
 #searchbar-btn {
   flex: 0 0 auto;        /* grow ratio 1 */
@@ -64,7 +67,7 @@
   font-weight: bolder;
 }
 
-#arrow-img {
+.arrow-img {
   width:2em;
   height:auto;
 }
@@ -90,6 +93,16 @@
   margin:0.1em;
   padding:5px auto;
   width:100%;
+}
+
+.recipeSet {
+  padding:.5em;
+  border:1px solid black;
+}
+
+.recipeSet:hover {
+  background-color: grey;
+  color:black;
 }
 
 #recipe-meas-btns {
@@ -124,11 +137,20 @@
 }
 
 #delete-btn {
-  background-color:#f4a09a;
+  background-color:#90ee90;
+  color:black;
+}
+
+#edit-btn {
+  background-color: #f4a09a;
 }
 
 #submit-btn {
   background-color: #a8dba8;
+}
+
+#addIngredientsBtn {
+  width:50%;
 }
 
 footer {

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+    crossorigin="anonymous"></script>
+  <link href="styles/stylesheet.css" rel="stylesheet" type="text/css">
+  <script src="scripts/apps.js" defer></script>
+  <script src="scripts/main.js" defer></script>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar md:navbar-expand bg-1">
+    <div class="container-fluid">
+      <img src="media/diet.png" class="w-5 navbar-brand me-0" alt="Recipe Icon">
+      <a href="index.html" class="p-0" id="recipe-header-text">Recipe Manager</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
+        aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body mb-2 md:mb-0 ms-3">
+          <form class="hstack gap-2" role="search" id="searchForm">
+            <input class="form-control" type="search" placeholder="Search Recipes" aria-label="Search" id="searchbar" />
+            <button class="btn-solid theme-secondary" id="searchbar-btn" type="submit">Search</button>
+          </form>
+          <div class="msgs" id="searchAlert"></div>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+
+  <div class="container-fluid p-0 m-0" id="banner-image">
+    <img src="media/pexels-karola-g-5718029.jpg" class="w-100 h-100 object-fit-cover" alt="example">
+  </div>
+
+  <!-- Explanation banner -->
+  <div class="container-fluid text-center w-100" id="recipe-manager-intro">
+    <h1> The Recipe Manager</h1>
+    <h2>How it works:</h2>
+    <div class="container-fluid d-flex justify-content-center align-items-center gap-3">
+      <p>Click the "Add New Recipe" button.</p>
+      <img src="media/arrow.png" class="arrow-img">
+      <p>Enter your recipe's information into the form fields.</p>
+      <img src="media/arrow.png" class="arrow-img">
+      <p>Click "Submit Recipe" and you're done!</p>
+      <img src="media/arrow.png" class="arrow-img">
+      <p>To edit or delete a recipe, simply select the edit or delete buttons.</p>
+    </div>
+  </div>
+
+  <!-- Columns -->
+  <div class="container-fluid text-center mx-0">
+    <div class="row align-items-start">
+      <div class="col-4" id="cardstack">
+        <!-- Cards -->
+        <h2 id="cardstack-title">Featured Recipes</h2>
+        <section class="card mb-3" style="max-width: 320px">
+          <img src="media/white-choc-clusters.jpg" class="card-img-top" alt="example">
+          <div class="card-body">
+            <h4 class="card-title">Starter Recipe</h4>
+            <p class="card-text">White Chocolate Pecan Clusters</p>
+            <a class="btn-solid theme-primary" id="starterRecipe1">See Recipe</a>
+          </div>
+        </section>
+        <section class="card" style="max-width: 320px">
+          <img src="media/asian-noodles.jpg" class="card-img-top" alt="example">
+          <div class="card-body">
+            <h4 class="card-title">Starter Recipe</h4>
+            <p class="card-text">Asian Zing Noodles</p>
+            <a class="btn-solid theme-primary" id="starterRecipe2">See Recipe</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-5">
+        <!-- Recipe Tabs -->
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview-tab-pane"
+              type="button" role="tab" aria-controls="overview-tab-pane" aria-selected="true">Overview</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="ingredients-tab" data-bs-toggle="tab" data-bs-target="#ingredients-tab-pane"
+              type="button" role="tab" aria-controls="ingredients-tab-pane" aria-selected="false">Ingredients</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="steps-tab" data-bs-toggle="tab" data-bs-target="#steps-tab-pane" type="button"
+              role="tab" aria-controls="steps-tab-pane" aria-selected="false">Steps</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes-tab-pane" type="button"
+              role="tab" aria-controls="notes-tab-pane" aria-selected="false">Notes</button>
+          </li>
+        </ul>
+        <div class="tab-content position-relative" id="myTabContent">
+          <div class="tab-pane show active" id="overview-tab-pane" role="tabpanel" aria-labelledby="overview-tab"
+            tabindex="0">
+            <div id="recipe-overview">This is where the recipe overview information will be displayed.</div>
+            <div class="d-flex position-absolute start-0 bottom-0 end-0 m-3 justify-content-between">
+              <button type="button" class="btn deleteBtn" id="delete-btn1">Delete Recipe</button>
+              <button type="button" class="btn editBtn" id="edit-btn1">Edit Recipe</button>
+            </div>
+          </div>
+          <div class="tab-pane" id="ingredients-tab-pane" role="tabpanel" aria-labelledby="ingredients-tab"
+            tabindex="0">
+            <div class="btn-group btn-group-divider position-absolute end-0 top-0" role="group"
+              aria-label="Basic example" id="recipe-meas-btns">
+              <button type="button" class="btn-solid theme-primary" id="half-meas-btn">1/2X</button>
+              <button type="button" class="btn-solid theme-primary active" id="full-meas-btn">1X</button>
+              <button type="button" class="btn-solid theme-primary" id="double-meas-btn">2X</button>
+            </div>
+            <div id="recipe-ingredients">This will be the ingredients list for the recipe.</div>
+            <div class="d-flex position-absolute bottom-0 end-0 m-3 justify-content-between">
+              <button type="button" class="btn editBtn" id="edit-btn2">Edit Recipe</button>
+            </div>
+          </div>
+          <div class="tab-pane" id="steps-tab-pane" role="tabpanel" aria-labelledby="steps-tab" tabindex="0">
+            <div id="recipe-steps">This tab contains the steps for the recipe.</div>
+            <div class="d-flex position-absolute bottom-0 end-0 m-3 justify-content-between">
+              <button type="button" class="btn editBtn" id="edit-btn3">Edit Recipe</button>
+            </div>
+          </div>
+          <div class="tab-pane" id="notes-tab-pane" role="tabpanel" aria-labelledby="notes-tab" tabindex="0">
+            <div id="recipe-notes">Notes and pictures.</div>
+            <div class="d-flex position-absolute bottom-0 end-0 m-3 justify-content-between">
+              <button type="button" class="btn editBtn" id="edit-btn4">Edit Recipe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-3">
+        <div class="container">
+          <h3>Recipe Rolodex</h3>
+          <button type="button" class="btn-solid" id="add-recipe-btn" data-bs-toggle="dialog"
+            data-bs-target="#addRecipeDialog">
+            Add Recipe to List
+          </button>
+
+          <!-- Add Recipe Modal popout -->
+          <dialog class="dialog" id="addRecipeDialog" aria-labelledby="addRecipeDialogLabel">
+            <form action="#" method="POST" id="newRecipeForm">
+              <div class="dialog-header">
+                <h1 class="dialog-title">Add New Recipe</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+              </div>
+              <div class="dialog-body">
+                <div class="modal-page" data-page="0">
+                  <div class="form-field">
+                    <label for="recipeName" class="form-label">Recipe Name</label>
+                    <input type="text" class="form-control" id="recipeName" placeholder="Recipe Name...">
+                  </div>
+                  <div class="form-field">
+                    <label for="cookTime" class="form-label">Cook Time</label>
+                    <input type="text" class="form-control" id="cookTime">
+                  </div>
+                  <div class="form-field">
+                    <label for="cookTemp" class="form-label">Temperature</label>
+                    <input type="text" class="form-control" id="cookTemp">
+                    <div class="form-text">
+                      Oven, stovetop, grill.
+                    </div>
+                  </div>
+                  <button type="button" class="btn-solid theme-primary step" data-step="1">Next</button>
+                </div>
+
+                <div class="modal-page d-none" data-page="1">
+                  <h3>Ingredients</h3>
+                  <fieldset>
+                    <div class="form-field">
+                      <label for="ingredientName" class="form-label">Name</label>
+                      <input type="text" class="form-control" id="ingredientName">
+                      <label for="ingredientAmt" class="form-label">Amount</label>
+                      <input type="text" class="form-control" id="ingredientAmt">
+                      <div class="addedIngredients"></div>
+                      <button type="button" id="addIngredientBtn">Add Ingredient</button>
+                      <div id="dialogMsg1"></div>
+                    </div>
+                  </fieldset>
+                  <button type="button" class="btn-solid theme-primary step" data-step="0">Go Back</button>
+                  <button type="button" class="btn-solid theme-primary step" data-step="2">Next</button>
+                </div>
+
+
+                <div class="modal-page d-none" data-page="2">
+                  <h3>Directions</h3>
+                  <div class="form-field">
+                    <label for="recipeDirections" class="form-label">Steps</label>
+                    <textarea class="form-control" id="recipeDirections" rows="3"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="recipeNotes" class="form-label">Notes</label>
+                    <textarea class="form-control" id="recipeNotes" rows="3"></textarea>
+                  </div>
+                  <div class="dialog-footer">
+                    <div id="finalAlerts"></div>
+                    <button type="button" class="btn-solid theme-primary step" data-step="1">Go Back</button>
+                    <button type="submit" class="btn-solid theme-primary" id="saveNewRecipe">Save changes</button>
+                    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </dialog>
+
+          <!-- Edit Recipe Modal Popout -->
+          <dialog class="dialog" id="editRecipeDialog" aria-labelledby="editRecipeDialogLabel">
+            <form action="#" method="POST" id="editRecipeForm">
+              <div class="dialog-header">
+                <h1 class="dialog-title">Edit Recipe</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+              </div>
+              <div class="dialog-body">
+                <div class="modal-page" data-page="0">
+                  <div class="form-field">
+                    <label for="editName" class="form-label">Recipe Name</label>
+                    <input type="text" class="form-control" id="editName" placeholder="Recipe Name...">
+                  </div>
+                  <div class="form-field">
+                    <label for="editTime" class="form-label">Cook Time</label>
+                    <input type="text" class="form-control" id="editTime">
+                  </div>
+                  <div class="form-field">
+                    <label for="editTemp" class="form-label">Temperature</label>
+                    <input type="text" class="form-control" id="editTemp">
+                    <div class="form-text">
+                      Oven, stovetop, grill.
+                    </div>
+                  </div>
+                  <button type="button" class="btn-solid theme-primary step" data-step="1">Next</button>
+                </div>
+
+                <div class="modal-page d-none" data-page="1">
+                  <h3>Ingredients</h3>
+                  <fieldset>
+                    <div class="form-field">
+                      <label for="editName" class="form-label">Name</label>
+                      <input type="text" class="form-control" id="editIngredientName">
+                      <label for="editAmt" class="form-label">Amount</label>
+                      <input type="text" class="form-control" id="editIngredientAmt">
+                      <div class="addedIngredients"></div>
+                      <button type="button" id="addIngredientBtn2">Add Ingredient</button>
+                      <div id="dialogMsg2"></div>
+                    </div>
+                  </fieldset>
+                  <button type="button" class="btn-solid theme-primary step" data-step="0">Go Back</button>
+                  <button type="button" class="btn-solid theme-primary step" data-step="2">Next</button>
+                </div>
+
+
+                <div class="modal-page d-none" data-page="2">
+                  <h3>Directions</h3>
+                  <div class="form-field">
+                    <label for="editDirections" class="form-label">Steps</label>
+                    <textarea class="form-control" id="editDirections" rows="3"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="editNotes" class="form-label">Notes</label>
+                    <textarea class="form-control" id="editNotes" rows="3"></textarea>
+                  </div>
+                  <div class="dialog-footer">
+                    <button type="button" class="btn-solid theme-primary step" data-step="1">Go Back</button>
+                    <button type="submit" class="btn-solid theme-primary" id="saveEdits">Save changes</button>
+                    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </dialog>
+
+          <div class="container" id="currRecipeList">
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Recipe Manager created by Austin Newland for an academic project. Copyright 2026.</p>
+  </footer>
+</body>
+
+</html>
