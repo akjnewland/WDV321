@@ -4,3 +4,8 @@ mocha_chai_demo/package.json
 mocha_chai_demo/package-lock.json
 Recipe-Manager/media/asian-noodles.jpg
 Recipe-Manager/media/white-choc-clusters.jpg
+Recipe-Manager/images/apps.png
+Recipe-Manager/images/desserts.png
+Recipe-Manager/images/entree.png
+Recipe-Manager/images/other.png
+Recipe-Manager/images/salad.png
