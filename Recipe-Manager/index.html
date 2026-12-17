@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 
 <head>
   <meta charset="UTF-8">
@@ -105,7 +105,7 @@
           </li>
         </ul>
         <div class="tab-content position-relative" id="myTabContent">
-          <div class="tab-pane show active" id="overview-tab-pane" role="tabpanel" aria-labelledby="overview-tab"
+          <div class="tab-pane show active overview-img" id="overview-tab-pane" role="tabpanel" aria-labelledby="overview-tab"
             tabindex="0">
             <div id="recipe-overview">This is where the recipe overview information will be displayed.</div>
             <div class="d-flex position-absolute start-0 bottom-0 end-0 m-3 justify-content-between">
@@ -117,9 +117,9 @@
             tabindex="0">
             <div class="btn-group btn-group-divider position-absolute end-0 top-0" role="group"
               aria-label="Basic example" id="recipe-meas-btns">
-              <button type="button" class="btn-solid theme-primary" id="half-meas-btn">1/2X</button>
-              <button type="button" class="btn-solid theme-primary active" id="full-meas-btn">1X</button>
-              <button type="button" class="btn-solid theme-primary" id="double-meas-btn">2X</button>
+              <button type="button" class="btn-solid theme-primary" id="half-meas-btn" data-factor="0.5">1/2X</button>
+              <button type="button" class="btn-solid theme-primary active" id="full-meas-btn" data-factor="1">1X</button>
+              <button type="button" class="btn-solid theme-primary" id="double-meas-btn" data-factor="2">2X</button>
             </div>
             <div id="recipe-ingredients">This will be the ingredients list for the recipe.</div>
             <div class="d-flex position-absolute bottom-0 end-0 m-3 justify-content-between">
@@ -164,6 +164,27 @@
                     <input type="text" class="form-control" id="recipeName" placeholder="Recipe Name...">
                   </div>
                   <div class="form-field">
+                    <label for="recipeImage" class="form-label">Image</label>
+                    <select name="recipeImage" id="recipeImage">
+                      <option value="media/no-image.jpg">No Image</option>
+                      <option value="media/apps.png">Appetizer</option>
+                      <option value="media/salad.png">Salad</option>
+                      <option value="media/entree.png">Entree</option>
+                      <option value="media/desserts.png">Dessert</option>
+                      <option value="media/other.png">Other</option>
+                    </select>
+                    </div>
+                  <div class="form-field">
+                    <label for="recipeDifficulty" class="form-label">Difficulty</label>
+                    <select name="recipeDifficulty" id="recipeDifficulty">
+                      <option value="1">Very Easy</option>
+                      <option value="2">Easy</option>
+                      <option value="3">Moderate</option>
+                      <option value="4">Hard</option>
+                      <option value="5">Very Hard</option>
+                    </select>
+                    </div>
+                  <div class="form-field">
                     <label for="cookTime" class="form-label">Cook Time</label>
                     <input type="text" class="form-control" id="cookTime">
                   </div>
@@ -183,8 +204,17 @@
                     <div class="form-field">
                       <label for="ingredientName" class="form-label">Name</label>
                       <input type="text" class="form-control" id="ingredientName">
-                      <label for="ingredientAmt" class="form-label">Amount</label>
-                      <input type="text" class="form-control" id="ingredientAmt">
+                      <label for="ingredientQty" class="form-label">Quantity</label>
+                      <input type="number" class="form-control" step="any" id="ingredientQty">
+                      <label for="ingredientUnit">Unit</label>
+                      <select name="ingredientUnit" id="ingredientUnit">
+                        <option value="tsp">Teaspoon</option>
+                        <option value="tbsp">Tablespoons</option>
+                        <option value="oz">Ounces</option>
+                        <option value="cups">Cups</option>
+                        <option value="lbs">Pounds</option>
+                        <option value="">Unit(s)</option>
+                      </select>
                       <div class="addedIngredients"></div>
                       <button type="button" id="addIngredientBtn">Add Ingredient</button>
                       <div id="dialogMsg1"></div>
@@ -200,6 +230,10 @@
                   <div class="form-field">
                     <label for="recipeDirections" class="form-label">Steps</label>
                     <textarea class="form-control" id="recipeDirections" rows="3"></textarea>
+                  </div>
+                  <div class="form-field" id="recipe-servings">
+                    <label for="recipeServings" class="form-label">Servings</label>
+                      <input type="number" min="1" class="form-control" id="recipeServings">
                   </div>
                   <div class="form-field">
                     <label for="recipeNotes" class="form-label">Notes</label>
@@ -230,6 +264,27 @@
                     <input type="text" class="form-control" id="editName" placeholder="Recipe Name...">
                   </div>
                   <div class="form-field">
+                    <label for="editImage" class="form-label">Image</label>
+                    <select name="editImage" id="editImage">
+                      <option value="media/no-image.jpg">No Image</option>
+                      <option value="media/apps.png">Appetizer</option>
+                      <option value="media/salad.png">Salad</option>
+                      <option value="media/entree.png">Entree</option>
+                      <option value="media/desserts.png">Dessert</option>
+                      <option value="media/other.png">Other</option>
+                    </select>
+                    </div>
+                  <div class="form-field">
+                    <label for="editRecipeDifficulty" class="form-label">Difficulty</label>
+                    <select name="editRecipeDifficulty" id="editRecipeDifficulty">
+                      <option value="1">Very Easy</option>
+                      <option value="2">Easy</option>
+                      <option value="3">Moderate</option>
+                      <option value="4">Difficult</option>
+                      <option value="5">Very Difficult</option>
+                    </select>
+                    </div>
+                  <div class="form-field">
                     <label for="editTime" class="form-label">Cook Time</label>
                     <input type="text" class="form-control" id="editTime">
                   </div>
@@ -247,10 +302,19 @@
                   <h3>Ingredients</h3>
                   <fieldset>
                     <div class="form-field">
-                      <label for="editName" class="form-label">Name</label>
+                      <label for="editIngredientName" class="form-label">Name</label>
                       <input type="text" class="form-control" id="editIngredientName">
-                      <label for="editAmt" class="form-label">Amount</label>
-                      <input type="text" class="form-control" id="editIngredientAmt">
+                      <label for="editIngredientQty" class="form-label">Quantity</label>
+                      <input type="number" class="form-control" step="any" id="editIngredientQty">
+                      <label for="editIngredientUnit">Unit</label>
+                      <select name="editIngredientUnit" id="editIngredientUnit">
+                        <option value="tsp">Teaspoon</option>
+                        <option value="tbsp">Tablespoons</option>
+                        <option value="oz">Ounces</option>
+                        <option value="cups">Cups</option>
+                        <option value="lbs">Pounds</option>
+                        <option value="">Unit(s)</option>
+                      </select>
                       <div class="addedIngredients"></div>
                       <button type="button" id="addIngredientBtn2">Add Ingredient</button>
                       <div id="dialogMsg2"></div>
@@ -267,10 +331,15 @@
                     <label for="editDirections" class="form-label">Steps</label>
                     <textarea class="form-control" id="editDirections" rows="3"></textarea>
                   </div>
+                   <div class="form-field">
+                    <label for="editRecipeServings" class="form-label">Servings</label>
+                      <input type="number" min="1" class="form-control" id="editRecipeServings">
+                  </div>
                   <div class="form-field">
                     <label for="editNotes" class="form-label">Notes</label>
                     <textarea class="form-control" id="editNotes" rows="3"></textarea>
                   </div>
+                  <div class="msgs" id="finalEditAlerts"></div>
                   <div class="dialog-footer">
                     <button type="button" class="btn-solid theme-primary step" data-step="1">Go Back</button>
                     <button type="submit" class="btn-solid theme-primary" id="saveEdits">Save changes</button>

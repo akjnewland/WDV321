@@ -1,7 +1,6 @@
 let msg1 = document.getElementById('dialogMsg1');
 let msg2 = document.getElementById('dialogMsg2');
 
-
 // Add Recipe Form
 function showPage(area, num){
 area.querySelectorAll('.modal-page').forEach(form => {
@@ -29,23 +28,23 @@ document.querySelectorAll('#editRecipeDialog').forEach(box => {
 
 // close dialog
 function closeDialog(dialog){
-  // const dialogWindow = document.getElementById("addRecipeDialog");
   dialog.close();
 }
 
 // add ingredient
-function addIngredient(id1, id2, msg){
-  const ingredientName = id1;
-  const ingredientAmt = id2;
+function addIngredient(qty, unit, title, msg){
+  const itemQty = Number(qty);
+  const itemUnit = unit;
+  const itemName = title;
 
-  if (ingredientName === ""){
+  if (itemName === ""){
     msg.textContent = "Name of ingredient needed.";
     return false;
-  } else if (ingredientAmt === ""){
+  } else if (Number.isNaN(itemQty) || itemQty <= 0){
     msg.textContent = "Measurement needed.";
     return false
   } else {
-    ingredientsList.push({ingredient: ingredientName, amount: ingredientAmt});
+    ingredientsList.push({qty: itemQty, unit: itemUnit, name: itemName});
     msg.textContent = "Ingredient added.";
     return true;
   }
@@ -56,6 +55,9 @@ const resetIngredientsForm = () => {
   const dialog = document.getElementById('addRecipeDialog');
   const directions = document.getElementById("recipeDirections");
   const notes = document.getElementById("recipeNotes");
+  document.getElementById("finalAlerts").textContent = "";
+  document.getElementById("finalEditAlerts").textContent = "";
+  
   showPage(dialog, 0);
   
   const inputs = document.querySelectorAll('.dialog input');
@@ -85,11 +87,24 @@ function clearTabs(){
 function displayRecipe(recipe){
   if(!recipe) return;
 
+  selectedId = String(recipe.id);
   const overview = document.getElementById("recipe-overview");
-  const ingredients = document.getElementById("recipe-ingredients");
   const steps = document.getElementById("recipe-steps");
   const notes = document.getElementById("recipe-notes");
   clearTabs();
+
+  const difficultyLevels = ["","Very Easy", "Easy", "Moderate", "Hard", "Very Hard"];
+  const difficultyText = difficultyLevels[recipe.difficulty];
+  const p6 = document.createElement("p");
+  p6.textContent = "Difficulty: " + difficultyText;
+
+  if (recipe.image){
+    const img = document.createElement("img");
+    img.src = recipe.image;
+    img.alt = recipe.name;
+
+    overview.append(img)
+  }
 
   const h3 = document.createElement("h3");
   h3.textContent = recipe.name;
@@ -97,19 +112,26 @@ function displayRecipe(recipe){
   p3.textContent = "Cook time: " + recipe.time;
   const p4 = document.createElement("p");
   p4.textContent = "Cook temp: " + recipe.temp;
-  overview.append(h3, p3, p4);
+  const p5 = document.createElement("p");
+  p5.textContent = "Servings: " + recipe.servings;
+  overview.append(h3, p6, p3, p4, p5);
 
-  const ul = document.createElement("ul");
-  recipe.ingredients.forEach((list) => {
+  currentRecipe = recipe;
+  multiplier = 1;
+
+  const fullScale = document.getElementById("full-meas-btn");
+  document.querySelectorAll("#recipe-meas-btns button").forEach((b) => b.classList.remove("active"));
+  fullScale.classList.add("active");
+
+  buildIngredients(currentRecipe, multiplier);
+
+   const ol = document.createElement("ol");
+  recipe.directions.forEach((step) => {
     const li = document.createElement("li");
-    li.textContent = list.ingredient + ": " + list.amount;
-    ul.append(li);
+    li.textContent = step;
+    ol.append(li);
   })
-  ingredients.append(ul);
-
-  const p1 = document.createElement("p");
-  p1.textContent = recipe.directions;
-  steps.append(p1);
+ steps.append(ol);
   
   const p2 = document.createElement("p");
   
@@ -119,6 +141,22 @@ function displayRecipe(recipe){
     p2.textContent = recipe.notes;
   }
   notes.append(p2);
+}
+
+function buildIngredients(current, scale){
+  const ingredients = document.getElementById("recipe-ingredients");
+  ingredients.textContent = "";
+
+  const ul = document.createElement("ul");
+
+  current.ingredients.forEach((item) => {
+    const scaled = Math.round(item.qty * scale * 100) / 100;
+    const addins = [scaled, item.unit, item.name].join(" ");
+    const li = document.createElement("li");
+    li.textContent = addins;
+    ul.append(li);
+  })
+  ingredients.append(ul);
 }
 
 function blockEnter(e){
@@ -137,7 +175,6 @@ function filterSearch(list, search){
   return list.filter(recipe => recipe.name.toLowerCase().includes(trimmedSearch));
 }
 
-// Recipes as objects ??
 const listRecipes = (list = savedRecipes.recipes) => {
   let displayList = document.getElementById("currRecipeList");
   displayList.textContent = "";

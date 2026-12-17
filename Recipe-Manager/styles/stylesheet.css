@@ -121,6 +121,12 @@
   padding:1em;
 }
 
+#recipe-overview img {
+  height:100px;
+  width:auto;
+  overflow:hidden;
+}
+
 #ingredients-tab {
   background-color: #daf7a1;
   padding:1em;
@@ -151,6 +157,17 @@
 
 #addIngredientsBtn {
   width:50%;
+}
+
+#recipe-steps {
+  display:flex;
+  text-align: start;
+  margin-top:0;
+  padding-top:0;
+}
+
+#recipe-steps li {
+  margin-bottom:1em;
 }
 
 footer {

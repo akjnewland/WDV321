@@ -1,32 +1,47 @@
 let ingredientsList = [];
 let selectedId = null;
+let currentRecipe = null;
+let multiplier = 1;
 
 // Add Ingredients Buttons
 document.getElementById('addIngredientBtn').addEventListener("click", () => {
   let ingredientName = document.getElementById('ingredientName');
   let trimmedIngredName = ingredientName.value.trim();
-  let ingredientAmt = document.getElementById('ingredientAmt');
-  let trimmedIngredAmt = ingredientAmt.value.trim();
+  let ingredientQty = document.getElementById('ingredientQty');
+  let trimmedIngredQty = ingredientQty.value.trim();
+  let ingredientUnit = document.getElementById("ingredientUnit").value;
 
-  const allClear = addIngredient(trimmedIngredName, trimmedIngredAmt, msg1);
+  const allClear = addIngredient(trimmedIngredQty,ingredientUnit, trimmedIngredName, msg1);
   if (allClear){
     ingredientName.value = "";
-    ingredientAmt.value = "";
+    ingredientQty.value = "";
   }
 });
 
 document.getElementById('addIngredientBtn2').addEventListener("click", () => {
   let ingredientName = document.getElementById('editIngredientName');
   let trimmedIngredName = ingredientName.value.trim();
-  let ingredientAmt = document.getElementById('editIngredientAmt');
-  let trimmedIngredAmt = ingredientAmt.value.trim();
+  let ingredientQty = document.getElementById('editIngredientQty');
+  let trimmedIngredQty = ingredientQty.value.trim();
+  let ingredientUnit = document.getElementById("editIngredientUnit").value;
 
-  const allClear = addIngredient(trimmedIngredName, trimmedIngredAmt, msg2);
+  const allClear = addIngredient(trimmedIngredQty, ingredientUnit, trimmedIngredName, msg2);
   if (allClear){
     ingredientName.value = "";
-    ingredientAmt.value = "";
+    ingredientQty.value = "";
   }
 });
+
+// Scaling buttons
+document.querySelectorAll("#recipe-meas-btns button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!currentRecipe) return;
+    multiplier = Number(btn.dataset.factor);
+    document.querySelectorAll("#recipe-meas-btns button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    buildIngredients(currentRecipe, multiplier)
+  })
+})
 
 // Form Keydown
 document.getElementById("newRecipeForm").addEventListener("keydown", (e) => {
@@ -43,18 +58,25 @@ document.getElementById("newRecipeForm").addEventListener("submit", (e) => {
   let ingredientsListDup = [...ingredientsList];
 
   const recipeName = document.getElementById("recipeName").value;
+  const recipeImage = document.getElementById("recipeImage").value;
+  const recipeDifficulty = Number(document.getElementById("recipeDifficulty").value);
   const recipeTime = document.getElementById("cookTime").value;
   const recipeTemp = document.getElementById("cookTemp").value;
   const recipeDirections = document.getElementById("recipeDirections").value;
+  const splitDirections = recipeDirections.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s !== "");
+  const recipeServings = Number(document.getElementById("recipeServings").value);
   const recipeNotes = document.getElementById("recipeNotes").value;
 
+  const msg = document.getElementById("finalAlerts");
+  msg.textContent = "";
 
   if (recipeName === ""){
-    const msg = document.getElementById("finalAlerts");
     msg.textContent = "Please type the name of the recipe.";
+  } else if (recipeServings < 1) {
+    msg.textContent = "Must have at least 1 serving.";
   } else {
 
-  const addedRecipe = new Recipe(recipeName, recipeTime, recipeTemp, ingredientsListDup, recipeDirections, recipeNotes)
+  const addedRecipe = new Recipe(recipeName, recipeImage, recipeDifficulty, recipeTime, recipeTemp, ingredientsListDup, splitDirections, recipeServings, recipeNotes)
   savedRecipes.recipes.push(addedRecipe);
 
   localStorage.setItem("savedRecipes", JSON.stringify(savedRecipes));
@@ -71,19 +93,35 @@ document.getElementById("editRecipeForm").addEventListener("submit", (e) => {
   let ingredientsListDup = [...ingredientsList];
 
   const edittedName = document.getElementById("editName").value;
+  const edittedImage = document.getElementById("editImage").value;
+  const edittedDifficulty = Number(document.getElementById("editRecipeDifficulty").value);
   const edittedTime = document.getElementById("editTime").value;
   const edittedTemp = document.getElementById("editTemp").value;
   const edittedDirections = document.getElementById("editDirections").value;
+  const edittedSplitDirections = edittedDirections.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s !== "");
+  const edittedServings = Number(document.getElementById("editRecipeServings").value);
   const edittedNotes = document.getElementById("editNotes").value;
+
+  const msg = document.getElementById("finalEditAlerts");
+  msg.textContent = "";
+
+  if (edittedName === ""){
+  msg.textContent = "Please type the name of the recipe.";
+  } else if (edittedServings < 1) {
+    msg.textContent = "Must have at least 1 serving.";
+  } else {
 
   const edittedRecipe = savedRecipes.recipes.find((i) => String(i.id) === selectedId);
   if (!edittedRecipe) return;
 
   edittedRecipe.name = edittedName;
+  edittedRecipe.image = edittedImage;
+  edittedRecipe.difficulty = edittedDifficulty;
   edittedRecipe.time = edittedTime;
   edittedRecipe.temp = edittedTemp;
   edittedRecipe.ingredients = ingredientsListDup;
-  edittedRecipe.directions = edittedDirections;
+  edittedRecipe.directions = edittedSplitDirections;
+  edittedRecipe.servings = edittedServings;
   edittedRecipe.notes = edittedNotes;
 
   localStorage.setItem("savedRecipes", JSON.stringify(savedRecipes));
@@ -93,6 +131,7 @@ document.getElementById("editRecipeForm").addEventListener("submit", (e) => {
   displayRecipe(edittedRecipe);
   listRecipes();
   closeDialog(editDialog);
+  }
 })
 
 // Edit Buttons
@@ -107,9 +146,12 @@ document.querySelectorAll(".editBtn").forEach((btn) => {
   if (!match) return;
 
   document.getElementById("editName").value = match.name;
+  document.getElementById("editImage").value = match.image;
+  document.getElementById("editRecipeDifficulty").value = match.difficulty;
   document.getElementById("editTime").value = match.time;
   document.getElementById("editTemp").value = match.temp;
-  document.getElementById("editDirections").value = match.directions;
+  document.getElementById("editDirections").value = match.directions.join("\n");
+  document.getElementById("editRecipeServings").value = match.servings;
   document.getElementById("editNotes").value = match.notes;
 
   ingredientsList = match.ingredients.map((item) => ({...item}));
@@ -127,6 +169,7 @@ document.getElementById("delete-btn1").addEventListener("click", () => {
   listRecipes();
 
   selectedId = null;
+  currentRecipe = null;
   clearTabs();
 })
 
@@ -159,14 +202,17 @@ currRecipeList.addEventListener("click", (e) => {
   if (match) displayRecipe(match);
 })
 
-class Recipe {
-  constructor(name, time, temp, ingredients, directions, notes) {
-    this.id = crypto.randomUUID();
+class Recipe { //need to add/change: ingredients: numeric qty, unit, name
+  constructor(name, image = "", difficulty, time, temp, ingredients = [], directions = [], servings, notes = "") {
+    this.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     this.name = name;
+    this.image = image;
+    this.difficulty = difficulty;
     this.time = time;
     this.temp = temp;
     this.ingredients = ingredients;
     this.directions = directions;
+    this.servings = Number(servings) || 1;
     this.notes = notes;
   }
 }
@@ -175,28 +221,47 @@ const starterRecipes = { recipes: [
   {
     id: 1,
     name: "White Chocolate Pecan Clusters", 
+    image: "media/desserts.png",
+    difficulty:1,
     time: "15 minutes",
     temp: "n/a",
     ingredients: [ 
-      {ingredient: "Chips", amount: "16 oz."}, 
-      {ingredient: "Pecans", amount: "1 cup"}, 
-      {ingredient: "Almond Bark", amount: "24 oz."}
+      {qty: 16, unit: "oz", name: "Chips"}, 
+      {qty: 1, unit: "cup", name: "Pecans"}, 
+      {qty: 24, unit: "oz", name: "Almond Bark",}
       ],
-    directions: "Mash potato chips into smaller pieces. Toast pecans. Melt almond bark. Combine ingredients once almond bark is melted, then drop teaspoonfuls onto wax or parchment paper. Can chill to set.",
+    directions: [
+      "Mash potato chips into smaller pieces.", 
+      "Toast pecans.", 
+      "Melt almond bark.", 
+      "Combine ingredients once almond bark is melted, then drop teaspoonfuls onto wax or parchment paper.", 
+      "Can chill to set."
+    ],
+    servings:1,
     notes: ""
   },
   {
     id: 2,
     name: "Slow Cooker Asian Zing Noodles",
+    image: "media/salad.png",
+    difficulty:2,
     time: "3hrs",
     temp: "low",
     ingredients: [
-      {ingredient: "Buffalo Wilds' Asian Zing Sauce", amount: "12 oz"}, 
-      {ingredient: "skinless boneless chicken thighs", amount: "1 1/2 lbs"}, 
-      {ingredient: "fresh lo mein noodles", amount: "16 oz"}, 
-      {ingredient:"green onions", amount:"1 bunch"}
+      {qty: 12, unit: "oz", name: "Buffalo Wilds' Asian Zing Sauce"}, 
+      {qty: 1.5, unit: "lbs", name: "skinless boneless chicken thighs"}, 
+      {qty: 16, unit: "oz", name: "fresh lo mein noodles"}, 
+      {qty:1, unit:"bunch", name:"green onions"}
       ],
-    directions:"Place chicken thighs in slow cookers. Pour sauce over chicken and cover. Cook for 3 hours. Shred the chicken using two forks. Boil noodles until tender to bite (40 seconds to 3 minutes). Drain and add to crockpot. Combine and top with green onion for garnish.",
+    directions: [
+      "Place chicken thighs in slow cookers.", 
+      "Pour sauce over chicken and cover. Cook for 3 hours.", 
+      "Shred the chicken using two forks.", 
+      "Boil noodles until tender to bite (40 seconds to 3 minutes).", 
+      "Drain and add to crockpot.", 
+      "Combine and top with green onion for garnish."
+    ],
+    servings:4,
     notes:""
   }
 ]}
