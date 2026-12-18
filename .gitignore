@@ -528,5 +528,4 @@ my-typescript-app/node_modules/typescript/vendor/vscode-jsonrpc/lib/node/main.js
 my-typescript-app/node_modules/typescript/vendor/vscode-jsonrpc/lib/node/ril.d.ts
 my-typescript-app/node_modules/typescript/vendor/vscode-jsonrpc/lib/node/ril.js
 my-typescript-app/node_modules/typescript/vendor/vscode-jsonrpc/typings/thenable.d.ts
-my-typescript-app/src/index.ts
 my-typescript-app/dist/index.d.ts
