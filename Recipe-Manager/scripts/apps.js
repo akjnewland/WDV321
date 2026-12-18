@@ -84,39 +84,39 @@ function clearTabs(){
   notes.textContent = "";
 }
 
-function displayRecipe(recipe){
-  if(!recipe) return;
+function displayRecipe(recipes){
+  if(!recipes) return;
 
-  selectedId = String(recipe.id);
+  selectedId = String(recipes.id);
   const overview = document.getElementById("recipe-overview");
   const steps = document.getElementById("recipe-steps");
   const notes = document.getElementById("recipe-notes");
   clearTabs();
 
   const difficultyLevels = ["","Very Easy", "Easy", "Moderate", "Hard", "Very Hard"];
-  const difficultyText = difficultyLevels[recipe.difficulty];
+  const difficultyText = difficultyLevels[recipes.difficulty];
   const p6 = document.createElement("p");
   p6.textContent = "Difficulty: " + difficultyText;
 
-  if (recipe.image){
+  if (recipes.image){
     const img = document.createElement("img");
-    img.src = recipe.image;
-    img.alt = recipe.name;
+    img.src = recipes.image;
+    img.alt = recipes.name;
 
     overview.append(img)
   }
 
   const h3 = document.createElement("h3");
-  h3.textContent = recipe.name;
+  h3.textContent = recipes.name;
   const p3 = document.createElement("p");
-  p3.textContent = "Cook time: " + recipe.time;
+  p3.textContent = "Cook time: " + recipes.time;
   const p4 = document.createElement("p");
-  p4.textContent = "Cook temp: " + recipe.temp;
+  p4.textContent = "Cook temp: " + recipes.temp;
   const p5 = document.createElement("p");
-  p5.textContent = "Servings: " + recipe.servings;
+  p5.textContent = "Servings: " + recipes.servings;
   overview.append(h3, p6, p3, p4, p5);
 
-  currentRecipe = recipe;
+  currentRecipe = recipes;
   multiplier = 1;
 
   const fullScale = document.getElementById("full-meas-btn");
@@ -126,7 +126,7 @@ function displayRecipe(recipe){
   buildIngredients(currentRecipe, multiplier);
 
    const ol = document.createElement("ol");
-  recipe.directions.forEach((step) => {
+  recipes.directions.forEach((step) => {
     const li = document.createElement("li");
     li.textContent = step;
     ol.append(li);
@@ -135,10 +135,10 @@ function displayRecipe(recipe){
   
   const p2 = document.createElement("p");
   
-  if(recipe.notes === ""){
+  if(recipes.notes === ""){
     p2.textContent = "No notes.";
   } else {
-    p2.textContent = recipe.notes;
+    p2.textContent = recipes.notes;
   }
   notes.append(p2);
 }

@@ -211,7 +211,7 @@ class Recipe { //need to add/change: ingredients: numeric qty, unit, name
     this.time = time;
     this.temp = temp;
     this.ingredients = ingredients;
-    this.directions = directions;
+    this.directions = Array.isArray(directions) ? directions : [];
     this.servings = Number(servings) || 1;
     this.notes = notes;
   }
